@@ -23,7 +23,7 @@ export default function Navbar() {
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: "http://localhost:3000/dashboard",
+        redirectTo: window.location.origin,
       },
     });
   }
@@ -106,7 +106,7 @@ export default function Navbar() {
 
                     <button
                       onClick={logout}
-                      className="text-left px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 transition"
+                      className="text-left px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 transition cursor-pointer"
                     >
                       Logout
                     </button>
@@ -118,7 +118,7 @@ export default function Navbar() {
             <button
               onClick={loginWithGoogle}
               type="button"
-              className="bg-black text-white/80 px-4 py-2 rounded-lg hover:bg-gray-800 transition-all duration-200"
+              className="bg-black text-white/80 px-4 py-2 rounded-lg hover:bg-gray-800 transition-all duration-200 cursor-pointer"
             >
               Login with Google
             </button>
